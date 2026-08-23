@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Breast Cancer Disease Model</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /* Background Image */
+        body {
+            background-image: url("https://raw.githubusercontent.com/SagarDhandare/Breast-Cancer-Disease-Prediction-Project/main/Images/Breast-Cancer1.png");
+            height: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Heading Font */
+        .container-heading {
+            margin: 0;
+        }
+
+        .heading_font {
+            color: black;
+            font-family: 'Pacifico', cursive;
+            font-size: 50px;
+            font-weight: normal;
+        }
+
+        /* Options Section */
+        .options-section {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .options-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .options-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #333;
+            border-radius: 8px;
+            background-color: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background-color: #333;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .option-btn.active {
+            background-color: #333;
+            color: white;
+        }
+
+        /* Data Entry Section */
+        .data-section-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: black;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* Box */
+        #first {
+            border-radius: 14px;
+            height: 25px;
+            width: 160px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        #second {
+            border-radius: 14px;
+            height: 25px;
+            width: 220px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        #third {
+            border-radius: 14px;
+            height: 25px;
+            width: 230px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        #fourth {
+            border-radius: 14px;
+            height: 25px;
+            width: 190px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        #fifth {
+            border-radius: 14px;
+            height: 25px;
+            width: 260px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        #sixth {
+            border-radius: 14px;
+            height: 25px;
+            width: 150px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        #seventh {
+            border-radius: 14px;
+            height: 25px;
+            width: 190px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        #eight {
+            border-radius: 14px;
+            height: 25px;
+            width: 180px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        #ninth {
+            border-radius: 14px;
+            height: 25px;
+            width: 190px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        /* Submit Button */
+        #sub {
+            width: 120px;
+            height: 43px;
+            text-align: center;
+            border-radius: 14px;
+            font-size: 18px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        #sub:hover {
+            background-color: #555;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div style="color:black;" class="container">
+        <h2 class='container-heading'><span class="heading_font">Breast Cancer Disease Prediction</span></h2>
+    </div>
+
+    <div style="color:black;" class="ml-container">
+        <!-- Options Section -->
+        <div class="options-section">
+            <div class="options-title">How would you like to test the model?</div>
+            <div class="options-buttons">
+                <button type="button" class="option-btn active" id="manualBtn" onclick="selectManual()">Enter Values Manually</button>
+                <button type="button" class="option-btn" id="sampleBtn" onclick="selectSampleData()">Use Sample Data</button>
+            </div>
+        </div>
+
+        <div class="data-section-title">Enter Patient Data</div>
+
+        <form action="{{ url_for('predict') }}" method="POST">
+            <br>
+            <h3>Texture Mean</h3>
+            <input id="first" name="texture_mean" placeholder="Texture Mean" required="required">
+            <br>
+            <h3>Smoothness Mean</h3>
+            <input id="second" name="smoothness_mean" placeholder="Smoothness Mean" required="required">
+            <br>
+            <h3>Compactness Mean</h3>
+            <input id="third" name="compactness_mean" placeholder="Compactness Mean" required="required">
+            <br>
+            <h3>Symmetry Mean</h3>
+            <input id="fourth" name="symmetry_mean" placeholder="Symmetry Mean" required="required">
+            <br>
+            <h3>Fractal Dimension Mean</h3>
+            <input id="fifth" name="fractal_dimension_mean" placeholder="Fractal Dimension Mean" required="required">
+            <br>
+            <h3>Texture SE</h3>
+            <input id="sixth" name="texture_se" placeholder="Texture SE" required="required">
+            <br>
+            <h3>Smoothness SE</h3>
+            <input id="seventh" name="smoothness_se" placeholder="Smoothness SE" required="required">
+            <br>
+            <h3>Symmetry SE</h3>
+            <input id="eight" name="symmetry_se" placeholder="Symmetry SE" required="required">
+            <br>
+            <h3>Symmetry Worst</h3>
+            <input id="ninth" name="symmetry_worst" placeholder="Symmetry Worst" required="required">
+            <br>
+            <br>
+            <br>
+            <button id="sub" type="submit">Predict</button>
+            <br>
+            <br>
+            <br>
+            <br>
+
+        </form>
+    </div>
+
+    <script>
+        // Sample data from Wisconsin Breast Cancer Diagnostic dataset (Benign case - Negative prediction)
+        const sampleData = {
+            texture_mean: "13.5",
+            smoothness_mean: "0.117",
+            compactness_mean: "0.10",
+            symmetry_mean: "0.15",
+            fractal_dimension_mean: "0.061",
+            texture_se: "0.4",
+            smoothness_se: "0.005",
+            symmetry_se: "0.02",
+            symmetry_worst: "0.15"
+        };
+
+        function selectManual() {
+            // Clear all fields
+            document.getElementById('first').value = '';
+            document.getElementById('second').value = '';
+            document.getElementById('third').value = '';
+            document.getElementById('fourth').value = '';
+            document.getElementById('fifth').value = '';
+            document.getElementById('sixth').value = '';
+            document.getElementById('seventh').value = '';
+            document.getElementById('eight').value = '';
+            document.getElementById('ninth').value = '';
+
+            // Update button states
+            document.getElementById('manualBtn').classList.add('active');
+            document.getElementById('sampleBtn').classList.remove('active');
+        }
+
+        function selectSampleData() {
+            // Populate fields with sample data
+            document.getElementById('first').value = sampleData.texture_mean;
+            document.getElementById('second').value = sampleData.smoothness_mean;
+            document.getElementById('third').value = sampleData.compactness_mean;
+            document.getElementById('fourth').value = sampleData.symmetry_mean;
+            document.getElementById('fifth').value = sampleData.fractal_dimension_mean;
+            document.getElementById('sixth').value = sampleData.texture_se;
+            document.getElementById('seventh').value = sampleData.smoothness_se;
+            document.getElementById('eight').value = sampleData.symmetry_se;
+            document.getElementById('ninth').value = sampleData.symmetry_worst;
+
+            // Update button states
+            document.getElementById('manualBtn').classList.remove('active');
+            document.getElementById('sampleBtn').classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
+
+
